@@ -1,0 +1,33 @@
+# Blog Publishing
+
+Your articles live in **Blog**. Everything stays on your Mac until you click Publish.
+
+## Write
+
+Click the **New blog post** icon in the left ribbon, or open the command palette and choose **Archan's Blog: New blog post**. Enter a title and URL name, then create a draft. You can fill in the description later.
+
+Write normally in Obsidian. Paste or drag images into the article; they go into **Attachments**. Both ordinary Markdown links and Obsidian image embeds are supported. Links to other published posts in Blog work too. Links to private notes, draft posts, and embedded notes stop publication with an explanation.
+
+Your imported articles retain their existing website URLs. Do not edit `blogSourceHash`; it prevents overwriting a newer version published elsewhere. Saving edits in Obsidian does not update the website, even when the draft property is false.
+
+## Preview
+
+Click the **eye** at the top of the article, or choose **Archan's Blog: Preview current blog post**. This builds a private preview with the real website styling. It makes no GitHub commits. Closing the preview stops its local server.
+
+Fill in the description and publish date before previewing.
+
+## Publish
+
+Click the **upload** icon at the top of the article. Review the title, description, date, URL name, and tags, then click **Publish**.
+
+The plugin copies only this article and its linked attachments to a temporary checkout, checks for changes on GitHub, runs the website checks and build, then commits and pushes. The existing GitHub deployment publishes the result, usually within a minute. The success link may show the old version until deployment finishes.
+
+The same button publishes later edits. If the article changed on GitHub since your last import or publication, the plugin stops instead of replacing it. Your writing stays intact.
+
+The plugin never syncs your whole vault. Unpublished drafts and unrelated notes are not sent to the public repository. Previewing or saving a draft never publishes it.
+
+## Settings
+
+In **Settings > Archan's Blog**, the website repository and Node executable are preconfigured. Publishing requires an internet connection and your existing GitHub Git authentication. No Obsidian Publish subscription or separate server is used.
+
+Source and reinstall instructions are in the website repository under `tools/obsidian-publisher`.

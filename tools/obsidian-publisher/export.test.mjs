@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import path from "node:path";
+import os from "node:os";
+import { mkdtemp, mkdir, writeFile, rm, symlink } from "node:fs/promises";
+import { exportPost, writePost, readPost, validateMetadata } from "./export.mjs";
+
+const data = { title: "A post", description: "A description", pubDate: "2026-11-21", draft: true, blogSlug: "a-post", blogSourceHash: "private-hash" };
+async function fixture(t) {
+  const root = await mkdtemp(path.join(os.tmpdir(), "blog-export-test-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, "Blog"));
+  await mkdir(path.join(root, "Attachments"));
+  await writeFile(path.join(root, "Blog/a-post.md"), "");
+  return { vaultRoot: root, repoPath: root, notePath: "Blog/a-post.md", files: ["Blog/a-post.md"] };
+}
+
+test("exports a draft without private metadata or changes to code", async (t) => {
+  const request = await fixture(t);
+  const result = await exportPost({ ...request, source: writePost(data, "A ++[link](https://example.com)++ and `![[private.png]]`.\n") });
+  const post = readPost(result.content);
+  assert.equal(post.data.draft, false);
+  assert.equal(post.data.blogSourceHash, undefined);
+  assert.equal(post.data.blogSlug, undefined);
+  assert.match(post.body, /\+\+\[link\]/);
+  assert.match(post.body, /`!\[\[private.png\]\]`/);
+  assert.equal(result.assets.size, 0);
+});
+
+test("exports only referenced attachments with stable hashed URLs", async (t) => {
+  const request = await fixture(t);
+  await writeFile(path.join(request.vaultRoot, "Attachments/image.png"), "image data");
+  await writeFile(path.join(request.vaultRoot, "Attachments/private.png"), "private");
+  const result = await exportPost({ ...request, files: [...request.files, "Attachments/image.png", "Attachments/private.png"], source: writePost(data, "![[image.png]]\n\n![same](../Attachments/image.png)\n") });
+  assert.equal(result.assets.size, 1);
+  assert.match(result.content, /\/images\/blog\/a-post\/[a-f0-9]{20}\.png/);
+  assert.doesNotMatch(result.content, /private|Attachments/);
+});
+
+test("rejects symlink escapes and does not read private external files", async (t) => {
+  const request = await fixture(t);
+  const outside = await mkdtemp(path.join(os.tmpdir(), "blog-outside-test-"));
+  t.after(() => rm(outside, { recursive: true, force: true }));
+  await writeFile(path.join(outside, "secret.png"), "secret");
+  await symlink(path.join(outside, "secret.png"), path.join(request.vaultRoot, "Attachments/escape.png"));
+  await assert.rejects(exportPost({ ...request, files: [...request.files, "Attachments/escape.png"], source: writePost(data, "![[escape.png]]") }), /outside the vault/);
+});
+
+test("rejects private notes, unpublished links, and embedded notes", async (t) => {
+  const request = await fixture(t);
+  await writeFile(path.join(request.vaultRoot, "Private.md"), "private");
+  await writeFile(path.join(request.vaultRoot, "Blog/draft.md"), writePost({ ...data, blogSlug: "draft" }, "draft"));
+  const files = [...request.files, "Private.md", "Blog/draft.md"];
+  await assert.rejects(exportPost({ ...request, files, source: writePost(data, "[[Private]]") }), /private note/);
+  await assert.rejects(exportPost({ ...request, files, source: writePost(data, "[[draft]]") }), /unpublished draft/);
+  await assert.rejects(exportPost({ ...request, files, source: writePost(data, "![[draft]]") }), /Embedded notes/);
+});
+
+test("converts published blog links and rejects duplicate attachment basenames", async (t) => {
+  const request = await fixture(t);
+  await writeFile(path.join(request.vaultRoot, "Blog/other.md"), writePost({ ...data, blogSlug: "other", draft: false }, "published"));
+  const result = await exportPost({ ...request, files: [...request.files, "Blog/other.md"], source: writePost(data, "[[other#section|Read more]]") });
+  assert.match(result.content, /\[Read more\]\(\/blog\/other\/#section\)/);
+  await mkdir(path.join(request.vaultRoot, "Another"));
+  await writeFile(path.join(request.vaultRoot, "Another/image.png"), "one");
+  await writeFile(path.join(request.vaultRoot, "Attachments/image.png"), "two");
+  await assert.rejects(exportPost({ ...request, files: [...request.files, "Another/image.png", "Attachments/image.png"], source: writePost(data, "![[image.png]]") }), /Ambiguous/);
+});
+
+test("validates publishing metadata", () => {
+  assert.throws(() => validateMetadata({ ...data, description: "" }), /description/);
+  assert.throws(() => validateMetadata({ ...data, pubDate: "2026-02-30" }), /publish date/);
+  assert.throws(() => validateMetadata({ ...data, tags: "tag" }), /Tags/);
+});

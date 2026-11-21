@@ -1,0 +1,4 @@
+.blog-preview-modal { width: min(1100px, 95vw); max-width: 95vw; }
+.blog-preview-frame { width: 100%; height: 72vh; border: 0; background: #fff; }
+.blog-error, .blog-publish-status { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow: auto; }
+.blog-publish-status { color: var(--text-muted); }

@@ -23,6 +23,10 @@ This project targets Node 22, which is also what the included GitHub Actions wor
 
 ## Blog CMS
 
+For writing in Obsidian, the local **Archan's Blog** plugin provides New Post,
+Preview, and Publish actions. See [the plugin setup](tools/obsidian-publisher/README.md).
+The vault stays separate from this repository; saving a draft does not publish it.
+
 This repo is configured for [Pages CMS](https://pagescms.org/), a lightweight GitHub-backed editor for static sites.
 
 1. Go to [app.pagescms.org](https://app.pagescms.org/).

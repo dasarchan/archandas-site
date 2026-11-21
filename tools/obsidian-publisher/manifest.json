@@ -1,0 +1,9 @@
+{
+  "id": "archandas-blog",
+  "name": "Archan's Blog",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Draft, preview, and publish selected articles to archandas.com.",
+  "author": "Archan Das",
+  "isDesktopOnly": true
+}
