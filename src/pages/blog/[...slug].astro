@@ -19,7 +19,9 @@ const { Content } = await render(post);
 
 <BaseLayout title={`${post.data.title} | Archan Das`} description={post.data.description}>
   <article class="prose">
-    <p class="eyebrow">Blog</p>
+    <nav class="eyebrow" aria-label="Site navigation">
+      <a href="/">Home</a> / <a href="/blog/">Blog</a>
+    </nav>
     <h1>{post.data.title}</h1>
     <p class="meta">
       {formatPostDate(post.data.pubDate)}
