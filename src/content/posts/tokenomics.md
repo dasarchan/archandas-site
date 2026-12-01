@@ -39,7 +39,7 @@ This efficiency improvement has unlocked new workloads using LLMs - engineers us
 
 Now that we have a baseline of what's going on with respect to LLM inference, let's start digging into the market for open-weight LLMs. We'll start by outlining the different actors involved in the market. I'm leaving out several other parts of the LLM stack (data companies, closed-weight frontier labs, GPU providers, data centers, etc) to simplify things down to a two-sided market.
 
-### Inference providers
+## Inference providers
 
 Given an open-weight model, anybody with enough GPUs can choose to host the model and sell access by the token. These entities are called inference providers.
 
@@ -138,8 +138,10 @@ Take, for example, my power consumption between 6 and 7 p.m. on December 6, 2026
 | Lower-cost gas plant  |           30 MW |     \$40/MWh |          30 MW |
 | Higher-cost gas plant |           40 MW |     \$90/MWh |          20 MW |
 | **Total selected**    |                 |             |     **100 MW** |
-![](/images/blog/tokenomics/2a057f2c55b08c0d3d67.png)
+
 CAISO will add up all of the demand from wholesale power buyers (like CleanPowerSF) and get some number for total power demand, for each hour. Let's say there's 100 MW of demand for power for that particular hour: this means that the higher-cost gas plant is needed. CAISO will settle the transaction at \$90/MWh for every provider. Even though the solar plant offered its power for free, they will get paid at the market clearing price, which is \$90/MWh.
+
+![](/images/blog/tokenomics/2a057f2c55b08c0d3d67.png)
 
 The next day, on December 6th, I and my fellow San Franciscans may decide to run electric heating more than expected. CleanPowerSF thus needs to buy additional power off the [spot market, potentially at a premium](https://www.caiso.com/todays-outlook/prices) compared to the price settled in the day-ahead market from December 5.
 
