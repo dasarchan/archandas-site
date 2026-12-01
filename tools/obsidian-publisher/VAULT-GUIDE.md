@@ -10,6 +10,8 @@ Write normally in Obsidian. Paste or drag images into the article; they go into 
 
 Your imported articles retain their existing website URLs. Do not edit `blogSourceHash`; it prevents overwriting a newer version published elsewhere. Saving edits in Obsidian does not update the website, even when the draft property is false.
 
+Use `$x^2$` for inline LaTeX and `$$` on separate lines around a display equation. Write currency as `\$30` so it stays a price rather than starting an equation.
+
 ## Preview
 
 Click the **eye** at the top of the article, or choose **Archan's Blog: Preview current blog post**. This builds a private preview with the real website styling. It makes no GitHub commits. Closing the preview stops its local server.

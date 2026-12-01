@@ -4,6 +4,7 @@ import { readdir, readFile, writeFile, mkdir, copyFile, access } from "node:fs/p
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
+import remarkMath from "remark-math";
 import { visit } from "unist-util-visit";
 import { readPost, writePost, hash, within } from "./export.mjs";
 
@@ -34,7 +35,7 @@ for (const filename of await readdir(path.join(project, "src/content/posts"))) {
   if (await exists(target)) continue;
   const source = await readFile(path.join(project, "src/content/posts", filename), "utf8");
   const { data, body } = readPost(source);
-  const processor = unified().use(remarkParse).use(remarkStringify, { bullet: "-", fences: true });
+  const processor = unified().use(remarkParse).use(remarkMath).use(remarkStringify, { bullet: "-", fences: true });
   const tree = processor.parse(body);
   const assets = [];
   visit(tree, (node) => { if ((node.type === "image" || node.type === "definition") && node.url?.startsWith("/images/")) assets.push(node); });

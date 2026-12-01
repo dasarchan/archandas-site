@@ -1,10 +1,15 @@
 import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import remarkIns from "remark-ins";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   site: "https://archandas.com",
   markdown: {
-    processor: unified({ remarkPlugins: [remarkIns] }),
+    processor: unified({
+      remarkPlugins: [remarkIns, remarkMath],
+      rehypePlugins: [rehypeKatex],
+    }),
   },
 });

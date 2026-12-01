@@ -4,6 +4,10 @@ import path from "node:path";
 import os from "node:os";
 import { mkdtemp, mkdir, writeFile, rm, symlink } from "node:fs/promises";
 import { exportPost, writePost, readPost, validateMetadata } from "./export.mjs";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkMath from "remark-math";
+import { visit } from "unist-util-visit";
 
 const data = { title: "A post", description: "A description", pubDate: "2026-11-21", draft: true, blogSlug: "a-post", blogSourceHash: "private-hash" };
 async function fixture(t) {
@@ -71,4 +75,28 @@ test("validates publishing metadata", () => {
   assert.throws(() => validateMetadata({ ...data, description: "" }), /description/);
   assert.throws(() => validateMetadata({ ...data, pubDate: "2026-02-30" }), /publish date/);
   assert.throws(() => validateMetadata({ ...data, tags: "tag" }), /Tags/);
+});
+
+test("preserves inline and display LaTeX, literal currency, and code when publishing", async (t) => {
+  const request = await fixture(t);
+  const body = String.raw`Inline $x_i^2 + \frac{1}{2}$ with a price of \$30.
+
+$$
+\text{Price per barrel} = \text{WTI} + \$2
+$$
+
+Literal code: \`$not_math$\`.
+`.replaceAll("\\`", "`");
+  const result = await exportPost({ ...request, source: writePost(data, body) });
+  const parser = unified().use(remarkParse).use(remarkMath);
+  const extract = (markdown) => {
+    const nodes = [];
+    visit(parser.parse(markdown), (node) => {
+      if (["math", "inlineMath", "inlineCode", "text"].includes(node.type)) nodes.push([node.type, node.value]);
+    });
+    return nodes;
+  };
+  assert.deepEqual(extract(readPost(result.content).body), extract(body));
+  assert.equal(extract(body).filter(([type]) => type === "inlineMath").length, 1);
+  assert.equal(extract(body).filter(([type]) => type === "math").length, 1);
 });

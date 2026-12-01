@@ -28,7 +28,7 @@ The unit of LLM inference is the *token*. A token is the output of one forward p
 When you sell LLM inference, you usually sell it by units of tokens. There is a separate rate for input and output tokens (input is cheaper).![](/images/blog/tokenomics/9486b585709069e18606.png)
 *A price for [Deepseek-V4.1-Flash-1017](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) as of the writing of this document. Note how the input tokens are cheaper.*
 
-Under the above pricing, if you ask this model a question consisting of 500 tokens, and it returns an answer of 1000 tokens, the price of that inference would be $0.00518. If this seems really cheap, it is! [LLM inference has gotten significantly cheaper over the past few years](https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development) - [GPT-4, OpenAI's model from 2023](https://openai.com/index/gpt-4-research/), cost $30/60 per 1M, which would make the cost of the turn 14.5x more expensive at $0.07! Note that GPT-4 is also significantly worse, in terms of model intelligence, than the cheap models are today.
+Under the above pricing, if you ask this model a question consisting of 500 tokens, and it returns an answer of 1000 tokens, the price of that inference would be \$0.00518. If this seems really cheap, it is! [LLM inference has gotten significantly cheaper over the past few years](https://hai.stanford.edu/ai-index/2025-ai-index-report/research-and-development) - [GPT-4, OpenAI's model from 2023](https://openai.com/index/gpt-4-research/), cost \$30/60 per 1M, which would make the cost of the turn 14.5x more expensive at \$0.07! Note that GPT-4 is also significantly worse, in terms of model intelligence, than the cheap models are today.
 
 ![](/images/blog/tokenomics/c295a316bac649309584.png)
 *The falling cost of AI inference (credit: Stanford HAI)*
@@ -47,7 +47,10 @@ Frontier open-weight models are large enough that you cannot host them efficient
 
 Running inference efficiently at scale takes some work - an unoptimized inference setup will end up costing an inference provider more than they bring in per token, at prevailing market prices. Inference providers need to raise a lot of money (whether through debt or venture capital) to finance the GPUs required to run inference. The goal of the inference provider is to sell tokens for the highest net profit possible:
 
-$$\text{profit} = \text{revenue from tokens} - \text{cost of compute}$$
+$$
+\text{profit} = \text{revenue from tokens} - \text{cost of compute}
+$$
+
 Simple enough...
 
 Model training labs that release open-weight models are usually also inference providers for their own models, and oftentimes run the "best" inference (high profit margins due to optimizations).
@@ -107,7 +110,10 @@ These benchmarks define specific ranges of sweetness, density, etc. that are oft
 
 [Contracts for non-WTI oil are often priced relative to the WTI price](https://www.cmegroup.com/openmarkets/energy/2025/Why-Growth-in-US-Crude-Exports-is-Synonymous-with-Growth-of-NYMEX-WTI.html). For example, an oil refinery may negotiate a deal with a crude supplier where the price of the oil on any given day is the price of WTI, plus or minus some adjustment (based on the kind of oil being delivered):
 
-$$\text{Price per barrel}=\text{WTI}+$2$$
+$$
+\text{Price per barrel}=\text{WTI}+\$2
+$$
+
 This allows for crude variants to have a "market efficient" price without needing tons of liquidity for that particular variant. Arrangements like this insulate the crude supplier from price risk (the crude supplier doesn't get locked into a bad price). If the refinery wants to insulate themselves against a rising price of WTI, they can transact futures on the market that would keep their price constant, letting a financial firm eat the risk of rising oil prices.
 
 ### Lessons for inference
@@ -128,16 +134,16 @@ Take, for example, my power consumption between 6 and 7 p.m. on December 6, 2026
 
 | Supplier              | Available power | Offer price | Power selected |
 | --------------------- | --------------: | ----------: | -------------: |
-| Solar plant           |           50 MW |      $0/MWh |          50 MW |
-| Lower-cost gas plant  |           30 MW |     $40/MWh |          30 MW |
-| Higher-cost gas plant |           40 MW |     $90/MWh |          20 MW |
+| Solar plant           |           50 MW |      \$0/MWh |          50 MW |
+| Lower-cost gas plant  |           30 MW |     \$40/MWh |          30 MW |
+| Higher-cost gas plant |           40 MW |     \$90/MWh |          20 MW |
 | **Total selected**    |                 |             |     **100 MW** |
 ![](/images/blog/tokenomics/2a057f2c55b08c0d3d67.png)
-CAISO will add up all of the demand from wholesale power buyers (like CleanPowerSF) and get some number for total power demand, for each hour. Let's say there's 100 MW of demand for power for that particular hour: this means that the higher-cost gas plant is needed. CAISO will settle the transaction at $90/MWh for every provider. Even though the solar plant offered its power for free, they will get paid at the market clearing price, which is $90/MWh.
+CAISO will add up all of the demand from wholesale power buyers (like CleanPowerSF) and get some number for total power demand, for each hour. Let's say there's 100 MW of demand for power for that particular hour: this means that the higher-cost gas plant is needed. CAISO will settle the transaction at \$90/MWh for every provider. Even though the solar plant offered its power for free, they will get paid at the market clearing price, which is \$90/MWh.
 
 The next day, on December 6th, I and my fellow San Franciscans may decide to run electric heating more than expected. CleanPowerSF thus needs to buy additional power off the [spot market, potentially at a premium](https://www.caiso.com/todays-outlook/prices) compared to the price settled in the day-ahead market from December 5.
 
-Power suppliers like CleanPowerSF can also enter into [long-term agreements with generators to hedge against price changes](https://betterbuildingssolutioncenter.energy.gov/financing-navigator/option/power-purchase-agreement). For example, CleanPowerSF may sign a contract with a solar farm at $80/MWh - if the market price on a particular day is $90/MWh, the solar farm will pay CleanPowerSF $10, while if the market price falls to $70/MWh, CleanPowerSF will pay $10. This instrument can help ensure stable prices in the long term.
+Power suppliers like CleanPowerSF can also enter into [long-term agreements with generators to hedge against price changes](https://betterbuildingssolutioncenter.energy.gov/financing-navigator/option/power-purchase-agreement). For example, CleanPowerSF may sign a contract with a solar farm at \$80/MWh - if the market price on a particular day is \$90/MWh, the solar farm will pay CleanPowerSF \$10, while if the market price falls to \$70/MWh, CleanPowerSF will pay \$10. This instrument can help ensure stable prices in the long term.
 
 The key point here is that a robust market can happen without the eventual consumer of the power (me) ever being aware. Additionally, even though electricity is consumed almost instantaneously, the bulk of the transaction can occur on a day-ahead schedule, with only minor fluctuations appearing on the spot market.
 
