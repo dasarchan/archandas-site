@@ -12,6 +12,18 @@ Your imported articles retain their existing website URLs. Do not edit `blogSour
 
 Use `$x^2$` for inline LaTeX and `$$` on separate lines around a display equation. Write currency as `\$30` so it stays a price rather than starting an equation.
 
+### Images and captions
+
+Images are centered automatically on the website. Put an italic paragraph directly beneath an image to give it a centered caption. A blank line between them is optional:
+
+```markdown
+![[diagram.png]]
+
+*A caption with an optional [source](https://example.com).*
+```
+
+Ordinary Markdown images (`![Description](../Attachments/diagram.png)`) work the same way. Keep the image and caption separate from surrounding prose. Use the blog Preview action to see the website's centered layout; Obsidian's editor has its own styling.
+
 ## Preview
 
 Click the **eye** at the top of the article, or choose **Archan's Blog: Preview current blog post**. This builds a private preview with the real website styling. It makes no GitHub commits. Closing the preview stops its local server.

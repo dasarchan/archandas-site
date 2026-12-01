@@ -319,6 +319,23 @@ h3 {
   padding: 0.12em 0.32em;
 }
 
+.prose img {
+  height: auto;
+  margin-inline: auto;
+}
+
+.prose .image-figure {
+  margin: 1.5em 0;
+}
+
+.prose figcaption {
+  margin-top: 0.5em;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .prose .katex-display {
   max-width: 100%;
   overflow-x: auto;
