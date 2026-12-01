@@ -142,6 +142,7 @@ Take, for example, my power consumption between 6 and 7 p.m. on December 6, 2026
 CAISO will add up all of the demand from wholesale power buyers (like CleanPowerSF) and get some number for total power demand, for each hour. Let's say there's 100 MW of demand for power for that particular hour: this means that the higher-cost gas plant is needed. CAISO will settle the transaction at \$90/MWh for every provider. Even though the solar plant offered its power for free, they will get paid at the market clearing price, which is \$90/MWh.
 
 ![](/images/blog/tokenomics/2a057f2c55b08c0d3d67.png)
+*Note: the real wholesale power market is more complicated than this, but generally follows this pattern.*
 
 The next day, on December 6th, I and my fellow San Franciscans may decide to run electric heating more than expected. CleanPowerSF thus needs to buy additional power off the [spot market, potentially at a premium](https://www.caiso.com/todays-outlook/prices) compared to the price settled in the day-ahead market from December 5.
 
