@@ -129,6 +129,11 @@ Useful docs:
 
 ## Deployment Notes
 
+- The live Cloudflare Workers deployment uses `wrangler.jsonc` to serve the static
+  files in `dist`. Keep the build command as `npm run build` and the deploy command
+  as `npx wrangler deploy`. No Cloudflare Astro adapter or server runtime is needed.
+  The explicit config prevents Wrangler from auto-installing an adapter and
+  rebuilding the site during deployment.
 - Cloudflare Pages and GitHub Pages both support custom domains and HTTPS.
 - Cloudflare Pages is usually the better default if you already plan to use Cloudflare DNS.
 - A VPS is unnecessary unless you later add dynamic app features, background jobs, private databases, or self-hosted services.
