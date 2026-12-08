@@ -21,7 +21,7 @@ If you're reading this, you've probably encountered ChatGPT, one of the world's 
 
 **I am going to be focusing on the market for open-weight model inference, because it is a) what I work on and b) what I find more interesting.**
 
-### How do you sell inference, exactly?
+## How do you sell inference, exactly?
 
 The unit of LLM inference is the *token*. A token is the output of one forward pass of the LLM, and [usually corresponds to a part of a word](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens). For example, the introduction to this blog post is around 206 tokens.
 
@@ -55,7 +55,7 @@ Simple enough...
 
 Model training labs that release open-weight models are usually also inference providers for their own models, and oftentimes run the "best" inference (high profit margins due to optimizations).
 
-### Token consumers
+## Token consumers
 
 ![](/images/blog/tokenomics/8cffcf5d4b7f1af76534.png)
 *The shift in dominant token categories over time, per Openrouter's 2025 report*
@@ -116,7 +116,7 @@ $$
 
 This allows for crude variants to have a "market efficient" price without needing tons of liquidity for that particular variant. Arrangements like this insulate the crude supplier from price risk (the crude supplier doesn't get locked into a bad price). If the refinery wants to insulate themselves against a rising price of WTI, they can transact futures on the market that would keep their price constant, letting a financial firm eat the risk of rising oil prices.
 
-### Lessons for inference
+## Lessons for inference
 
 As applied to inference, one could imagine a San Francisco Intermediate benchmark, set every few months. For example, the present-day SFI could be tokens from Deepseek V4.1 Flash 1017, at >150 tokens per second, with TTFT under 0.3 seconds and uptime above 99.9%. Contracts for inference could use the same trick as the oil industry by pegging prices to the day's spot prices on SFI, insulating both inference providers and consumers from the risks of price movement.
 
@@ -150,7 +150,7 @@ Power suppliers like CleanPowerSF can also enter into [long-term agreements with
 
 The key point here is that a robust market can happen without the eventual consumer of the power (me) ever being aware. Additionally, even though electricity is consumed almost instantaneously, the bulk of the transaction can occur on a day-ahead schedule, with only minor fluctuations appearing on the spot market.
 
-### Lessons for inference
+## Lessons for inference
 
 ![](/images/blog/tokenomics/37dff4664ec703d5891b.png)
 Transposing over to inference, a bulk customer for inference (let's say Instinct) could post the next day's demand on an open market, and an inference provider could post their supply of tokens and a price on the same market. During the day, the inference customer and the inference provider don't have to constantly renegotiate their prices every time someone asks their agent to book a reservation. Gaps in the forecast can be patched by a spot market that only involves a small percentage of inference capacity, and the end user can remain blissfully unaware of the financial machinations underlying their beloved agents.
