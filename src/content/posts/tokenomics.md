@@ -11,7 +11,7 @@ tags:
 
 **TL;DR - I think an efficient market for AI inference looks radically different than what we have today. I believe we should be looking to the crude oil and electricity markets for inspiration.**
 
-I recently started a new job at [Particle AI](https://particle.ai), working on inference for open source LLMs. I've written about open source models in the past [here](https://archandas.com/blog/open-source-models/), and I'm excited for the opportunity to work with them closely. While my background is in computer science, I enjoy reading and thinking about the economics of AI. It's a fundamentally new kind of technology, and there's still quite a bit left to figure out about what the economy will look like as AI takes a central role in all kinds of productivity.
+While my background is in computer science, I enjoy reading and thinking about the economics of AI. It's a fundamentally new kind of technology, and there's still quite a bit left to figure out about what the economy will look like as AI takes a central role in all kinds of productivity.
 
 There are many, many things worth writing about the economy in the AI age, but something I have been pondering a lot recently is what a well-designed market for LLM inference would look like, and what well-designed even means in this context. I'm going to start by walking through LLM inference from a high level, so if you're already familiar with LLMs, I would skip ahead.
 
