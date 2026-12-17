@@ -180,19 +180,9 @@ main {
 }
 
 .city {
-  margin: 18px 0 0;
-}
-
-.city img {
+  margin: 18px 0;
   width: 100%;
   height: auto;
-}
-
-.city figcaption {
-  margin: 9px 0 14px;
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1.3;
 }
 
 .home-links {
@@ -596,8 +586,8 @@ h3 {
     margin-bottom: 4px;
   }
 
-  .city figcaption {
-    margin: 4px 0;
+  .city {
+    margin: 8px 0;
   }
 
   .home-links {
