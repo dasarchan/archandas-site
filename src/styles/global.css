@@ -206,12 +206,8 @@ main {
 }
 
 .latest-story p {
-  margin: 0 0 18px;
+  margin: 0;
   text-wrap: balance;
-}
-
-.latest-story:is(:hover, :focus-visible) .read-dispatch {
-  text-decoration-thickness: 2px;
 }
 
 .nameplate {
@@ -343,6 +339,7 @@ h3 {
   text-wrap: balance;
 }
 
+.latest-story:is(:hover, :focus-visible) h2,
 .post-row:is(:hover, :focus-visible) h2,
 .read-dispatch {
   text-decoration: underline;
@@ -625,7 +622,6 @@ h3 {
 
   .latest-story p {
     font-size: 1.0625rem;
-    margin-bottom: 12px;
   }
 }
 
@@ -668,9 +664,5 @@ h3 {
 
   .latest-story img {
     max-height: 156px;
-  }
-
-  .latest-story p {
-    margin-bottom: 8px;
   }
 }
