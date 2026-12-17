@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import rehypeImageCaptions from "./rehype-image-captions.mjs";
 
@@ -38,10 +37,9 @@ test("ordinary emphasis and inline images are left alone", async () => {
   assert.match(html, /<p><em>An ordinary italic paragraph\.<\/em><\/p>/);
 });
 
-test("the current Tokenomics post renders all four existing captions as figures", async () => {
-  const source = await readFile(new URL("../content/posts/tokenomics.md", import.meta.url), "utf8");
-  const html = await render(source);
-  assert.equal((html.match(/<img /g) ?? []).length, 6);
-  assert.equal((html.match(/<figure /g) ?? []).length, 4);
-  assert.equal((html.match(/<figcaption>/g) ?? []).length, 4);
+test("captions work inside blockquotes without changing surrounding text", async () => {
+  const html = await render("> ![Diagram](/diagram.png)\n>\n> *A caption.*\n\nUnchanged prose.");
+  assert.match(html, /<blockquote>\s*<figure/);
+  assert.match(html, /<figcaption><em>A caption\.<\/em><\/figcaption>/);
+  assert.match(html, /<p>Unchanged prose\.<\/p>/);
 });

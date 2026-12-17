@@ -8,6 +8,7 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkMath from "remark-math";
 import { visit } from "unist-util-visit";
+import { getPostImage } from "../../src/lib/post-image.mjs";
 
 const data = { title: "A post", description: "A description", pubDate: "2026-11-21", draft: true, blogSlug: "a-post", blogSourceHash: "private-hash" };
 async function fixture(t) {
@@ -39,6 +40,22 @@ test("exports only referenced attachments with stable hashed URLs", async (t) =>
   assert.equal(result.assets.size, 1);
   assert.match(result.content, /\/images\/blog\/a-post\/[a-f0-9]{20}\.png/);
   assert.doesNotMatch(result.content, /private|Attachments/);
+});
+
+test("a cover added in Obsidian survives export and becomes the feed image", async (t) => {
+  const request = await fixture(t);
+  await writeFile(path.join(request.vaultRoot, "Attachments/cover.png"), "cover image");
+  for (const markdown of ["![[cover.png]]", "![Poster](../Attachments/cover.png)"]) {
+    const result = await exportPost({
+      ...request, files: [...request.files, "Attachments/cover.png"],
+      source: writePost(data, `${markdown}\n\n## Introduction\n\nArticle text.\n`),
+    });
+    const cover = getPostImage(readPost(result.content));
+    assert.equal(cover.local, true);
+    assert.match(cover.src, /^\/images\/blog\/a-post\/[a-f0-9]{20}\.png$/);
+    assert.match(cover.thumbnail, /^\/post-images\/[a-f0-9]{20}\.jpg$/);
+    assert.equal(result.assets.size, 1);
+  }
 });
 
 test("rejects symlink escapes and does not read private external files", async (t) => {

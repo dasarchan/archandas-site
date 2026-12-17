@@ -14,6 +14,8 @@ Use `$x^2$` for inline LaTeX and `$$` on separate lines around a display equatio
 
 ### Images and captions
 
+To give a post a thumbnail in the blog listing and RSS feed, place its cover image at the very beginning of the article, before any headings or text. Publish normally. Replacing that leading image updates the thumbnail automatically. Images farther down the article are not used as thumbnails. Posts without a leading image stay text-only. Cover thumbnails are resized without cropping; the original image stays in the article.
+
 Images are centered automatically on the website. Put an italic paragraph directly beneath an image to give it a centered caption. A blank line between them is optional:
 
 ```markdown

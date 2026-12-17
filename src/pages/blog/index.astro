@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatPostDate } from "../../lib/date";
 import { getPostUrl } from "../../lib/posts";
+import { getPostImage } from "../../lib/post-image.mjs";
 
 const posts = (await getCollection("posts"))
   .filter((post) => !post.data.draft)
@@ -18,22 +19,30 @@ const posts = (await getCollection("posts"))
   <section class="wrap blog-list-section">
     <div class="post-list">
       {
-        posts.map((post) => (
-          <a class="post-row" href={getPostUrl(post)}>
-            <time datetime={post.data.pubDate.toISOString()}>
-              {formatPostDate(post.data.pubDate)}
-            </time>
-            <h3>{post.data.title}</h3>
-            <p class="muted">{post.data.description}</p>
-            {post.data.tags.length > 0 && (
-              <div class="tags">
-                {post.data.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
+        posts.map((post) => {
+          const image = getPostImage(post);
+          return (
+            <a class:list={["post-row", { "post-row-with-image": image }]} href={getPostUrl(post)}>
+              <div class="post-summary">
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatPostDate(post.data.pubDate)}
+                </time>
+                <h3>{post.data.title}</h3>
+                <p class="muted">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <div class="tags">
+                    {post.data.tags.map((tag) => (
+                      <span class="tag">{tag}</span>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </a>
-        ))
+              {image && (
+                <img class="post-thumbnail" src={image.thumbnail} alt="" width="144" height="192" loading="lazy" decoding="async" />
+              )}
+            </a>
+          );
+        })
       }
     </div>
   </section>
