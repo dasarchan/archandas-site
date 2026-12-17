@@ -209,7 +209,13 @@ main {
 }
 
 .archive-head {
-  padding-top: 32px;
+  padding-top: 16px;
+}
+
+.masthead-engraving {
+  width: 144px;
+  height: auto;
+  margin: 0 auto 4px;
 }
 
 .archive {
@@ -489,6 +495,10 @@ h3 {
 }
 
 @media (max-width: 700px), (max-height: 680px) {
+  .masthead-engraving {
+    width: 104px;
+  }
+
   .nameplate {
     font-size: 4.25rem;
   }
