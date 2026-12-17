@@ -13,21 +13,24 @@ const posts = (await getCollection("posts"))
 <BaseLayout title="Blog | Archan Das" description="Writing and notes from Archan Das.">
   <section class="wrap blog-head">
     <h1>Archan's Blog</h1>
-    <a href="/">Home</a>
+    <nav class="blog-links" aria-label="Blog navigation">
+      <a href="/">Home</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
   </section>
 
   <section class="wrap blog-list-section">
     <div class="post-list">
       {
-        posts.map((post) => {
+        posts.map((post, index) => {
           const image = getPostImage(post);
           return (
-            <a class:list={["post-row", { "post-row-with-image": image }]} href={getPostUrl(post)}>
+            <a class:list={["post-row", { "post-row-with-image": image, "post-row-featured": image && index === 0 }]} href={getPostUrl(post)}>
               <div class="post-summary">
                 <time datetime={post.data.pubDate.toISOString()}>
                   {formatPostDate(post.data.pubDate)}
                 </time>
-                <h3>{post.data.title}</h3>
+                <h2>{post.data.title}</h2>
                 <p class="muted">{post.data.description}</p>
                 {post.data.tags.length > 0 && (
                   <div class="tags">
@@ -38,7 +41,7 @@ const posts = (await getCollection("posts"))
                 )}
               </div>
               {image && (
-                <img class="post-thumbnail" src={image.thumbnail} alt="" width="144" height="192" loading="lazy" decoding="async" />
+                <img class="post-thumbnail" src={image.thumbnail} alt="" width="300" height="450" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
               )}
             </a>
           );

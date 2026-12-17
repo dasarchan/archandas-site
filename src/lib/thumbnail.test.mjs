@@ -10,7 +10,7 @@ test("thumbnails preserve the complete image and never enlarge small originals",
   const root = await mkdtemp(path.join(os.tmpdir(), "blog-thumbnail-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, "images"));
-  for (const [width, height, expectedWidth, expectedHeight] of [[1024, 1536, 320, 480], [1200, 600, 480, 240], [50, 75, 50, 75]]) {
+  for (const [width, height, expectedWidth, expectedHeight] of [[1024, 1536, 640, 960], [1200, 600, 960, 480], [50, 75, 50, 75]]) {
     const input = await sharp({ create: { width, height, channels: 4, background: "transparent" } }).png().toBuffer();
     await writeFile(path.join(root, "images", "poster.png"), input);
     const result = await createThumbnail("/images/poster.png", root);

@@ -9,7 +9,7 @@ export async function createThumbnail(src, publicDirectory = path.resolve("publi
   if (!file.startsWith(root + path.sep)) throw new Error("Cover image must be inside public/images.");
   return sharp(await readFile(file))
     .rotate()
-    .resize({ width: 480, height: 480, fit: "inside", withoutEnlargement: true })
+    .resize({ width: 960, height: 960, fit: "inside", withoutEnlargement: true })
     .flatten({ background: "#ffffff" })
     .jpeg({ quality: 82, mozjpeg: true })
     .toBuffer();
