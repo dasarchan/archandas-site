@@ -1,9 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { formatPostDate } from "../lib/date";
+import { getPostImage } from "../lib/post-image.mjs";
 import { getPostUrl, getPublishedPosts } from "../lib/posts";
 
 const [latest] = await getPublishedPosts();
+const cover = latest && getPostImage(latest);
 ---
 
 <BaseLayout
@@ -13,22 +15,28 @@ const [latest] = await getPublishedPosts();
   pageClass="home-shell"
 >
   <section class="front-page" aria-labelledby="home-title">
-    <h1 id="home-title">Archan Das</h1>
-    <nav class="home-links" aria-label="Personal links">
-      <a href="/blog/">Dispatches</a>
-      <a href="https://github.com/dasarchan">GitHub</a>
-      <a href="https://twitter.com/archan__das">Twitter</a>
-      <a href="mailto:creeksidedas@gmail.com">Email</a>
-      <a href="/rss.xml">RSS</a>
-    </nav>
+    <header>
+      <h1 id="home-title">Archan Das</h1>
+      <nav class="home-links" aria-label="Personal links">
+        <a href="/blog/">Dispatches</a>
+        <a href="https://github.com/dasarchan">GitHub</a>
+        <a href="https://twitter.com/archan__das">Twitter</a>
+        <a href="mailto:creeksidedas@gmail.com">Email</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
+    </header>
     {latest && (
       <article class="latest-dispatch">
-        <div class="post-date type">
-          <span>Latest dispatch</span>
-          <time datetime={latest.data.pubDate.toISOString()}>{formatPostDate(latest.data.pubDate)}</time>
-        </div>
-        <h2><a href={getPostUrl(latest)}>{latest.data.title}</a></h2>
-        <p>{latest.data.description}</p>
+        <p class="latest-label">Latest dispatch</p>
+        <a class:list={["latest-story", { "with-cover": cover }]} href={getPostUrl(latest)}>
+          {cover && <img src={cover.thumbnail} width="300" height="450" alt="" />}
+          <div>
+            <time datetime={latest.data.pubDate.toISOString()}>{formatPostDate(latest.data.pubDate)}</time>
+            <h2>{latest.data.title}</h2>
+            <p>{latest.data.description}</p>
+            <span class="read-dispatch">Read dispatch</span>
+          </div>
+        </a>
       </article>
     )}
   </section>
