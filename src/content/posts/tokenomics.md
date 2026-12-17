@@ -1,5 +1,5 @@
 ---
-title: Tokenomics
+title: Trading Tokens
 description: My thoughts on the future of the inference market
 pubDate: 2026-11-21
 draft: false
@@ -7,6 +7,8 @@ tags:
   - AI
   - Economics
 ---
+![](/images/blog/tokenomics/017b4ff051283dd032c6.png)
+
 ## Introduction
 
 **TL;DR - I think an efficient market for AI inference looks radically different than what we have today. I believe we should be looking to the crude oil and electricity markets for inspiration.**
@@ -153,7 +155,8 @@ The key point here is that a robust market can happen without the eventual consu
 ## Lessons for inference
 
 ![](/images/blog/tokenomics/37dff4664ec703d5891b.png)
-Transposing over to inference, a bulk customer for inference (let's say Instinct) could post the next day's demand on an open market, and an inference provider could post their supply of tokens and a price on the same market. During the day, the inference customer and the inference provider don't have to constantly renegotiate their prices every time someone asks their agent to book a reservation. Gaps in the forecast can be patched by a spot market that only involves a small percentage of inference capacity, and the end user can remain blissfully unaware of the financial machinations underlying their beloved agents.
+
+Transposing over to inference, a bulk customer for inference (let's say Instinct) could post a projection of tomorrow's demand on an open market, and an inference provider could post their supply of tokens and a price on the same market. During the day, the inference customer and the inference provider don't have to constantly renegotiate their prices every time someone asks their agent to book a reservation. Gaps in the forecast can be patched by a spot market that only involves a small percentage of inference capacity, and the end user can remain blissfully unaware of the financial machinations underlying their beloved agents.
 
 There are other advantages to planning supply and demand for the day ahead. LLM inference is significantly more efficient when traffic is sticky to the same provider, because KV caching. Because of this, it's oftentimes cheaper to keep sending your traffic to the same inference provider, even when another provider offers a cheaper price. Optimizing this sort of [sticky routing is done on spot markets like OpenRouter](https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/), but could be made more efficient at scale (and improve cache hit rates) if routing is able to see projected demand a day ahead of time.
 
