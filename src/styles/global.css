@@ -415,6 +415,98 @@ h3 {
   margin: 1.5em 0;
 }
 
+.illustrated-post {
+  padding-top: 36px;
+}
+
+.illustrated-post .article-heading {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+  margin: 28px 0 36px;
+  overflow-wrap: anywhere;
+}
+
+.article-poster {
+  margin: 0;
+}
+
+.article-poster > a {
+  display: block;
+}
+
+.prose .article-poster img {
+  width: 100%;
+  height: auto;
+  max-height: 310px;
+  object-fit: contain;
+}
+
+.illustrated-post .article-heading h1 {
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.article-subtitle {
+  margin: 12px 0 20px;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.illustrated-post .meta,
+.illustrated-post .tags {
+  display: inline;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.illustrated-post .tag {
+  font-size: inherit;
+  padding: 0;
+  border: 0;
+}
+
+.illustrated-post .tag::before {
+  content: "  \00b7  ";
+  white-space: pre;
+}
+
+@media (max-width: 640px) {
+  .illustrated-post {
+    padding-top: 24px;
+  }
+
+  .illustrated-post .article-heading {
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 5%;
+    margin: 22px 0 28px;
+  }
+
+  .illustrated-post .article-heading h1 {
+    font-size: 2.1rem;
+  }
+
+  .article-subtitle {
+    font-size: 1.1rem;
+    margin: 8px 0 12px;
+  }
+
+  .illustrated-post .meta,
+  .illustrated-post .tags {
+    display: block;
+    line-height: 1.45;
+    font-size: 0.94rem;
+  }
+
+  .illustrated-post .tag:first-child::before {
+    content: none;
+  }
+}
+
 .prose figcaption {
   margin-top: 0.5em;
   text-align: center;

@@ -14,27 +14,39 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
+const cover = remarkPluginFrontmatter.articleCover;
 ---
 
 <BaseLayout title={`${post.data.title} | Archan Das`} description={post.data.description}>
-  <article class="prose">
+  <article class:list={["prose", { "illustrated-post": cover }]}>
     <nav class="eyebrow" aria-label="Site navigation">
       <a href="/">Home</a> / <a href="/blog/">Blog</a>
     </nav>
-    <h1>{post.data.title}</h1>
-    <p class="meta">
-      {formatPostDate(post.data.pubDate)}
-    </p>
-    {
-      post.data.tags.length > 0 && (
-        <div class="tags">
-          {post.data.tags.map((tag) => (
-            <span class="tag">{tag}</span>
-          ))}
-        </div>
-      )
-    }
+    <header class="article-heading">
+      {cover && (
+        <figure class="article-poster">
+          <a href={cover.href} aria-label={cover.alt || `View poster for ${post.data.title}`}>
+            <img src={cover.thumbnail} alt={cover.alt} width="200" height="300" />
+          </a>
+          {cover.caption && <Fragment set:html={cover.caption} />}
+        </figure>
+      )}
+      <div>
+        <h1>{post.data.title}</h1>
+        {cover && <p class="article-subtitle">{post.data.description}</p>}
+        <p class="meta">
+          <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate)}</time>
+        </p>
+        {post.data.tags.length > 0 && (
+          <div class="tags">
+            {post.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
     <Content />
   </article>
 </BaseLayout>
