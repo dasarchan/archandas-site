@@ -19,9 +19,11 @@ const cover = remarkPluginFrontmatter.articleCover;
 ---
 
 <BaseLayout title={`${post.data.title} | Archan Das`} description={post.data.description}>
-  <article class:list={["prose", { "illustrated-post": cover }]}>
-    <nav class="eyebrow" aria-label="Site navigation">
-      <a href="/">Home</a> / <a href="/blog/">Blog</a>
+  <article class:list={["prose", "dispatch", { "illustrated-post": cover }]}>
+    <nav class="running-head" aria-label="Site navigation">
+      <a class="type" href="/">Home</a>
+      <a class="nameplate" href="/blog/">Dispatches</a>
+      <a class="type" href="/rss.xml">RSS</a>
     </nav>
     <header class="article-heading">
       {cover && (
@@ -34,19 +36,16 @@ const cover = remarkPluginFrontmatter.articleCover;
       )}
       <div>
         <h1>{post.data.title}</h1>
-        {cover && <p class="article-subtitle">{post.data.description}</p>}
-        <p class="meta">
+        <p class="article-subtitle">{post.data.description}</p>
+        <p class="byline">from <a href="/">Archan</a></p>
+        <div class="post-date type">
           <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate)}</time>
-        </p>
-        {post.data.tags.length > 0 && (
-          <div class="tags">
-            {post.data.tags.map((tag) => (
-              <span class="tag">{tag}</span>
-            ))}
-          </div>
-        )}
+          {post.data.tags.length > 0 && <span>{post.data.tags.join(" / ")}</span>}
+        </div>
       </div>
     </header>
-    <Content />
+    <div class="dispatch-copy">
+      <Content />
+    </div>
   </article>
 </BaseLayout>

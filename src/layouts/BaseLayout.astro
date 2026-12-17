@@ -4,7 +4,7 @@ import "katex/dist/katex.min.css";
 
 const {
   title = "Archan Das",
-  description = "A personal website and blog for Archan Das.",
+  description = "Dispatches from Archan Das in San Francisco.",
   hideFooter = false,
   pageClass = "",
 } = Astro.props;
@@ -20,7 +20,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <link rel="alternate" type="application/rss+xml" title="Archan Das RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Dispatches from Archan" href="/rss.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -38,6 +38,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
           <footer class="site-footer">
             <div class="footer-inner">
               <span>© {new Date().getFullYear()} Archan Das</span>
+              <a href="/blog/">Dispatches</a>
               <a href="/">archandas.com</a>
             </div>
           </footer>

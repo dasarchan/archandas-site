@@ -4,14 +4,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Archan Das"
-  description="Personal site and blog of Archan Das."
+  description="Archan Das, writing dispatches from San Francisco."
   hideFooter={true}
   pageClass="home-shell"
 >
-  <section class="home-card" aria-labelledby="home-title">
-    <h1 id="home-title">Archan Das</h1>
+  <section class="front-page" aria-labelledby="home-title">
+    <header>
+      <h1 id="home-title" class="nameplate">Archan Das</h1>
+      <div class="dateline type">
+        <span>San Francisco, CA</span>
+        <span class="printer-mark" aria-hidden="true"></span>
+        <span>Est. July 2026</span>
+      </div>
+    </header>
+    <figure class="city">
+      <img src="/images/billy-goat-hill.webp" width="1774" height="887"
+        alt="An engraving of hillside rooftops stretching toward downtown San Francisco and the Bay Bridge" />
+      <figcaption>San Francisco from Billy Goat Hill</figcaption>
+    </figure>
     <nav class="home-links" aria-label="Personal links">
-      <a href="/blog/">Blog</a>
+      <a href="/blog/">Dispatches</a>
       <a href="https://github.com/dasarchan">GitHub</a>
       <a href="https://twitter.com/archan__das">Twitter</a>
       <a href="mailto:creeksidedas@gmail.com">Email</a>

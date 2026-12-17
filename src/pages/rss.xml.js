@@ -20,8 +20,8 @@ export async function GET() {
     `<?xml version="1.0" encoding="UTF-8"?>
     <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
       <channel>
-        <title>Archan Das</title>
-        <description>Writing and notes from Archan Das.</description>
+        <title>Dispatches from Archan</title>
+        <description>Dispatches from Archan in San Francisco.</description>
         <link>${site}</link>
         ${items}
       </channel>

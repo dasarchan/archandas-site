@@ -25,7 +25,7 @@ If you're reading this, you've probably encountered ChatGPT, one of the world's 
 
 ## How do you sell inference, exactly?
 
-The unit of LLM inference is the *token*. A token is the output of one forward pass of the LLM, and [usually corresponds to a part of a word](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens). For example, the introduction to this blog post is around 206 tokens.
+The unit of LLM inference is the *token*. A token is the output of one forward pass of the LLM, and [usually corresponds to a part of a word](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens). For example, the introduction to this dispatch is around 206 tokens.
 
 When you sell LLM inference, you usually sell it by units of tokens. There is a separate rate for input and output tokens (input is cheaper).![](/images/blog/tokenomics/9486b585709069e18606.png)
 *A price for [Deepseek-V4.1-Flash-1017](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) as of the writing of this document. Note how the input tokens are cheaper.*
