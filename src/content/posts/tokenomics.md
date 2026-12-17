@@ -7,7 +7,7 @@ tags:
   - AI
   - Economics
 ---
-![](/images/blog/tokenomics/017b4ff051283dd032c6.png)
+![](/images/blog/tokenomics/d159c31fa2bda538e75b.png)
 
 ## Introduction
 
