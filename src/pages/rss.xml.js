@@ -1,14 +1,11 @@
-import { getCollection } from "astro:content";
-import { getPostUrl } from "../lib/posts";
+import { getPostUrl, getPublishedPosts } from "../lib/posts";
 import { getPostImage } from "../lib/post-image.mjs";
 import { renderFeedItem } from "../lib/feed.mjs";
 
 const site = "https://archandas.com";
 
 export async function GET() {
-  const posts = (await getCollection("posts"))
-    .filter((post) => !post.data.draft)
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = await getPublishedPosts();
 
   const items = posts
     .map((post) => renderFeedItem({

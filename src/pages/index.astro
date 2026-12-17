@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatPostDate } from "../lib/date";
+import { getPostUrl, getPublishedPosts } from "../lib/posts";
+
+const [latest] = await getPublishedPosts();
 ---
 
 <BaseLayout
@@ -9,16 +13,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   pageClass="home-shell"
 >
   <section class="front-page" aria-labelledby="home-title">
-    <header>
-      <h1 id="home-title" class="nameplate">Archan Das</h1>
-      <div class="dateline type">
-        <span>San Francisco, CA</span>
-        <span class="printer-mark" aria-hidden="true"></span>
-        <span>Est. July 2026</span>
-      </div>
-    </header>
-    <img class="city" src="/images/billy-goat-hill.webp" width="1774" height="887"
-      alt="An engraving of hillside rooftops stretching toward downtown San Francisco and the Bay Bridge" />
+    <h1 id="home-title">Archan Das</h1>
     <nav class="home-links" aria-label="Personal links">
       <a href="/blog/">Dispatches</a>
       <a href="https://github.com/dasarchan">GitHub</a>
@@ -26,5 +21,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <a href="mailto:creeksidedas@gmail.com">Email</a>
       <a href="/rss.xml">RSS</a>
     </nav>
+    {latest && (
+      <article class="latest-dispatch">
+        <div class="post-date type">
+          <span>Latest dispatch</span>
+          <time datetime={latest.data.pubDate.toISOString()}>{formatPostDate(latest.data.pubDate)}</time>
+        </div>
+        <h2><a href={getPostUrl(latest)}>{latest.data.title}</a></h2>
+        <p>{latest.data.description}</p>
+      </article>
+    )}
   </section>
 </BaseLayout>
