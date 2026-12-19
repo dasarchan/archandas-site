@@ -31,7 +31,7 @@ export function getPostImage(post) {
 }
 
 export function getShareId(cover, { title, description }) {
-  const key = JSON.stringify([cover.id, title, description]);
+  const key = JSON.stringify(["card-v2", cover.id, title, description]);
   return createHash("sha256").update(key).digest("hex").slice(0, 20) + "-share";
 }
 

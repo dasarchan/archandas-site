@@ -40,19 +40,19 @@ export async function createShareImage(src, { title, description }, publicDirect
   const cover = await openCover(src, publicDirectory);
   const poster = await cover.resize({ width: 420, height: 550, fit: "contain", background: "white" })
     .png().toBuffer();
-  const byline = await typeset("Dispatches from Archan", "", "LinLibertine_R.otf", 34, 50);
+  const masthead = await typeset("Dispatches", "", "LinLibertine_R.otf", 34, 50);
   const headline = await typeset(title, "Bold", "LinLibertine_RB.otf", 82, 210);
   const subtitle = description.trim()
     ? await typeset(description, "Italic", "LinLibertine_RI.otf", 48, 180)
     : undefined;
   const rule = { create: { width: 640, height: 2, channels: 3, background: "black" } };
   // Center the text block and keep the full poster inside a 2:1 preview crop.
-  const blockHeight = byline.info.height + 64 + headline.info.height + (subtitle ? 28 + subtitle.info.height : 0);
+  const blockHeight = masthead.info.height + 64 + headline.info.height + (subtitle ? 28 + subtitle.info.height : 0);
   const top = Math.round((630 - blockHeight) / 2);
-  const lineY = top + byline.info.height + 20;
+  const lineY = top + masthead.info.height + 20;
   const layers = [
     { input: poster, left: 38, top: 40 },
-    { input: byline.data, left: 500, top },
+    { input: masthead.data, left: 500, top },
     { input: rule, left: 500, top: lineY },
     { input: headline.data, left: 500, top: lineY + 44 },
   ];
