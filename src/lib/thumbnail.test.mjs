@@ -4,7 +4,26 @@ import path from "node:path";
 import os from "node:os";
 import { mkdtemp, mkdir, writeFile, rm, symlink } from "node:fs/promises";
 import sharp from "sharp";
-import { createThumbnail } from "./thumbnail.mjs";
+import { createShareImage, createThumbnail } from "./thumbnail.mjs";
+
+test("wide share previews retain both ends of a portrait poster", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "dispatch-share-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, "images"));
+  await sharp({ create: { width: 400, height: 500, channels: 3, background: "white" } })
+    .extend({ top: 50, bottom: 50, background: "black" })
+    .png().toFile(path.join(root, "images", "poster.png"));
+  const data = { title: "Research & development: <new> " + "long title ".repeat(8), description: "A < B & C > D" };
+  const preview = await createShareImage("/images/poster.png", data, root);
+  const { format, width, height } = await sharp(preview).metadata();
+  assert.deepEqual([format, width, height], ["jpeg", 1200, 630]);
+  const pixels = await sharp(preview).greyscale().raw().toBuffer();
+  assert.ok(pixels[50 * width + 248] < 10);
+  assert.ok(pixels[580 * width + 248] < 10);
+  assert.ok(pixels[50 * width + 10] > 245);
+  const revised = await createShareImage("/images/poster.png", { ...data, description: "Another tagline" }, root);
+  assert.notDeepEqual(preview, revised);
+});
 
 test("thumbnails preserve the complete image and never enlarge small originals", async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "blog-thumbnail-"));

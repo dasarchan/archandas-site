@@ -1,6 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getPostImage } from "./post-image.mjs";
+import { getPostImage, getShareImage } from "./post-image.mjs";
+
+test("share previews use the cover, not the link target or a body illustration", () => {
+  const poster = getPostImage({ body: "[![Poster](/images/poster.png)](/source/)" });
+  const data = { title: "Dispatch", description: "Tagline" };
+  const url = getShareImage(poster, data);
+  assert.match(url, /^\/post-images\/[a-f0-9]{20}-share\.jpg$/);
+  assert.notEqual(url, getShareImage(poster, { ...data, description: "Updated" }));
+  assert.notEqual(url, getShareImage(poster, { ...data, title: "New title" }));
+  assert.notEqual(url, getShareImage(getPostImage({ body: "![](/images/new.png)" }), data));
+  const external = getPostImage({ body: "![Poster](https://example.com/poster.jpg)" });
+  assert.equal(getShareImage(external, data), external.src);
+  assert.equal(getShareImage(getPostImage({ body: "Text.\n\n![](/images/chart.png)" }), data), undefined);
+});
 
 test("a leading image becomes a cover, even when followed by a caption", () => {
   const cover = getPostImage({ body: '\n![A poster](/images/poster.png "Title")\n*Caption.*\n\n## Introduction' });

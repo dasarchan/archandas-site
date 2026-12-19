@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatPostDate } from "../../lib/date";
+import { getShareImage } from "../../lib/post-image.mjs";
 import { getPostSlug } from "../../lib/posts";
 
 export async function getStaticPaths() {
@@ -18,7 +19,15 @@ const { Content, remarkPluginFrontmatter } = await render(post);
 const cover = remarkPluginFrontmatter.articleCover;
 ---
 
-<BaseLayout title={`${post.data.title} | Archan Das`} description={post.data.description}>
+<BaseLayout
+  title={`${post.data.title} | Archan Das`}
+  description={post.data.description}
+  type="article"
+  shareImage={getShareImage(cover, post.data)}
+  shareImageAlt={cover?.local
+    ? [cover.alt, post.data.title, post.data.description].filter(Boolean).join(". ")
+    : cover?.alt || `Cover for ${post.data.title}`}
+>
   <article class:list={["prose", "dispatch", { "illustrated-post": cover }]}>
     <nav class="running-head" aria-label="Site navigation">
       <a class="type" href="/">Home</a>

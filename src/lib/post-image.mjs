@@ -29,3 +29,12 @@ export function getPostImage(post) {
     local,
   };
 }
+
+export function getShareId(cover, { title, description }) {
+  const key = JSON.stringify([cover.id, title, description]);
+  return createHash("sha256").update(key).digest("hex").slice(0, 20) + "-share";
+}
+
+export function getShareImage(cover, data) {
+  return cover?.local ? `/post-images/${getShareId(cover, data)}.jpg` : cover?.src;
+}
