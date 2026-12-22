@@ -497,15 +497,6 @@ h3 {
   font-style: italic;
 }
 
-.dispatch-copy > p:first-child:not(:has(img, .katex, code, em, a))::first-letter {
-  float: left;
-  font-size: 3.6em;
-  font-weight: 700;
-  /* Keep the float just under two lines of body text, even after rounding. */
-  line-height: 0.92;
-  padding-right: 0.07em;
-}
-
 .dispatch-copy table,
 .dispatch-copy pre {
   display: block;
