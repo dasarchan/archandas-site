@@ -66,6 +66,42 @@ test("rejects a URL collision or stale source hash without pushing", async (t) =
   assert.equal(await run("git", ["--git-dir", f.remote, "rev-parse", "main"], f.root), before);
 });
 
+test("renaming moves the published post, preserves redirects and permits later edits", async (t) => {
+  const f = await fixture(t);
+  const options = { repoPath: f.project };
+  const first = await publish(f.request, options);
+  const rename = (from, to, sourceHash) => publish({
+    ...f.request, renameFrom: from, renameTo: to,
+    source: writePost({ ...f.data, blogSlug: from, blogSourceHash: sourceHash }, "Public article.\n"),
+  }, options);
+  const second = await rename("test-post", "next", first.sourceHash);
+  assert.equal(second.url, "https://archandas.com/blog/next/");
+  const last = await rename("next", "last", second.sourceHash);
+  const git = (...args) => run("git", ["--git-dir", f.remote, ...args], f.root);
+  assert.equal(await git("ls-tree", "-r", "--name-only", "main", "src/content/posts"), "src/content/posts/last.md");
+  assert.deepEqual(JSON.parse(await git("show", "main:post-redirects.json")), { "test-post": "last", next: "last" });
+  await assert.rejects(publish(f.request, options), /already redirects/);
+  const edited = await publish({
+    ...f.request, source: writePost({ ...f.data, blogSlug: "last", blogSourceHash: last.sourceHash }, "Revised.\n"),
+  }, options);
+  assert.equal(edited.changed, true);
+});
+
+test("renaming cannot overwrite another post or move a stale version", async (t) => {
+  const f = await fixture(t);
+  const options = { repoPath: f.project };
+  const first = await publish(f.request, options);
+  const other = await publish({ ...f.request, source: writePost({ ...f.data, blogSlug: "taken" }, "Other.\n") }, options);
+  const rename = (renameTo, blogSourceHash) => publish({
+    ...f.request, renameFrom: "test-post", renameTo,
+    source: writePost({ ...f.data, blogSourceHash }, "Changed.\n"),
+  }, options);
+  await assert.rejects(rename("taken", first.sourceHash), /already in use/);
+  await assert.rejects(rename("new", hash("stale")), /changed on GitHub/);
+  await assert.rejects(rename("new", undefined), /changed on GitHub/);
+  assert.equal(await run("git", ["--git-dir", f.remote, "rev-parse", "main"], f.root), other.commit);
+});
+
 test("a failing build never publishes the article", async (t) => {
   const f = await fixture(t, true);
   const before = await run("git", ["--git-dir", f.remote, "rev-parse", "main"], f.root);

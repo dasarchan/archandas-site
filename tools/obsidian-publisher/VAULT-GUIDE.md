@@ -36,6 +36,8 @@ Fill in the description and publish date before previewing.
 
 Click the **upload** icon at the top of the article. Review the title, description, date, URL name, and tags, then click **Publish**.
 
+To change a published address, edit **URL name** in this dialog and publish. The old address redirects to the new one. You do not need to rename the note or edit its properties by hand.
+
 The plugin copies only this article and its linked attachments to a temporary checkout, checks for changes on GitHub, runs the website checks and build, then commits and pushes. The existing GitHub deployment publishes the result, usually within a minute. The success link may show the old version until deployment finishes.
 
 The same button publishes later edits. If the article changed on GitHub since your last import or publication, the plugin stops instead of replacing it. Your writing stays intact.

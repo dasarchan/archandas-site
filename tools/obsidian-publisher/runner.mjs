@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { mkdtemp, mkdir, readFile, writeFile, symlink, rm } from "node:fs/promises";
-import { exportPost, hash } from "./export.mjs";
+import { exportPost, hash, validateSlug } from "./export.mjs";
 
 const repoPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const env = { ...process.env, PATH: `${path.dirname(process.execPath)}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:${process.env.PATH ?? ""}`, ASTRO_TELEMETRY_DISABLED: "1", GIT_TERMINAL_PROMPT: "0", GIT_SSH_COMMAND: "ssh -o BatchMode=yes -o ConnectTimeout=15" };
@@ -21,6 +21,13 @@ export function run(command, args, cwd, timeout = 120000) {
     child.once("error", (error) => { clearTimeout(timer); reject(error); });
     child.once("close", (code) => { clearTimeout(timer); code === 0 ? resolve(output.trim()) : reject(new Error(output.trim() || `Command failed: ${command}`)); });
   });
+}
+
+const redirectFile = "post-redirects.json";
+
+async function readOptional(file) {
+  try { return await readFile(file, "utf8"); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
 }
 
 export async function prepare(request, options = {}) {
@@ -39,11 +46,27 @@ export async function prepare(request, options = {}) {
       await run("git", ["checkout", "--detach", "FETCH_HEAD"], checkout);
     } else await run("git", ["checkout", "--detach", "HEAD"], checkout);
     const postPath = `src/content/posts/${exported.slug}.md`;
-    let previous;
-    try { previous = await readFile(path.join(checkout, postPath), "utf8"); } catch (error) { if (error.code !== "ENOENT") throw error; }
+    const changedPaths = [postPath, ...exported.assets.keys()];
     if (mode === "publish") {
-      if (previous && hash(previous) !== exported.sourceHash) throw new Error("This post changed on GitHub, or its URL is already in use. Import the latest published post before replacing it. Your draft has not been changed.");
-      if (!previous && exported.sourceHash) throw new Error("The published post was removed or renamed on GitHub. Choose a new URL before publishing.");
+      const oldSlug = request.renameFrom === undefined ? exported.slug : validateSlug(request.renameFrom);
+      const oldPath = `src/content/posts/${oldSlug}.md`;
+      const previous = await readOptional(path.join(checkout, oldPath));
+      if (previous !== undefined && hash(previous) !== exported.sourceHash) throw new Error("This post changed on GitHub, or its URL is already in use. Import the latest published post before replacing it. Your draft has not been changed.");
+      if (previous === undefined && (exported.sourceHash || request.renameFrom)) throw new Error("The published post was removed or renamed on GitHub. Import the latest published post before replacing it.");
+      const redirectsPath = path.join(checkout, redirectFile);
+      const redirects = JSON.parse((await readOptional(redirectsPath)) ?? "{}");
+      if (Object.hasOwn(redirects, exported.slug)) throw new Error("This URL already redirects to a published article. Choose another URL name.");
+      if (oldSlug !== exported.slug) {
+        if (await readOptional(path.join(checkout, postPath)) !== undefined) throw new Error("The new URL is already in use. Choose another URL name.");
+        // Keep all former addresses pointing directly to the current article.
+        for (const [alias, target] of Object.entries(redirects)) {
+          if (target === oldSlug) redirects[alias] = exported.slug;
+        }
+        redirects[oldSlug] = exported.slug;
+        await writeFile(redirectsPath, JSON.stringify(redirects, null, 2) + "\n");
+        await rm(path.join(checkout, oldPath));
+        changedPaths.push(oldPath, redirectFile);
+      }
       const [localLock, remoteLock] = await Promise.all([readFile(path.join(project, "package-lock.json")), readFile(path.join(checkout, "package-lock.json"))]);
       if (hash(localLock) !== hash(remoteLock)) throw new Error("The website dependencies changed on GitHub. Update the local website and run npm ci before publishing.");
     }
@@ -56,7 +79,7 @@ export async function prepare(request, options = {}) {
     await symlink(path.join(project, "node_modules"), path.join(checkout, "node_modules"), "dir");
     await run(process.execPath, [path.join(project, "node_modules/astro/bin/astro.mjs"), "check"], checkout);
     await run(process.execPath, [path.join(project, "node_modules/astro/bin/astro.mjs"), "build"], checkout);
-    return { temporary, checkout, exported, postPath };
+    return { temporary, checkout, exported, postPath, changedPaths };
   } catch (error) {
     await rm(temporary, { recursive: true, force: true });
     throw error;
@@ -65,13 +88,13 @@ export async function prepare(request, options = {}) {
 
 export async function publish(request, options = {}) {
   const prepared = await prepare(request, { ...options, mode: "publish" });
-  const { checkout, temporary, exported, postPath } = prepared;
+  const { checkout, temporary, exported, changedPaths } = prepared;
   try {
     for (const name of ["user.name", "user.email"]) {
       const value = await run("git", ["config", "--get", name], options.repoPath ?? repoPath);
       await run("git", ["config", name, value], checkout);
     }
-    await run("git", ["add", "--", postPath, ...exported.assets.keys()], checkout);
+    await run("git", ["add", "--", ...changedPaths], checkout);
     const changes = await run("git", ["diff", "--cached", "--name-only"], checkout);
     if (changes) {
       await run("git", ["commit", "-m", `Publish: ${exported.title}`], checkout);

@@ -151,7 +151,10 @@ class PostModal extends Modal {
       title = value;
     }));
     new Setting(this.contentEl).setName("Description").addTextArea((input) => input.setValue(description).onChange((value) => description = value));
-    new Setting(this.contentEl).setName("URL name").addText((input) => { slugInput = input; input.setValue(slug).onChange((value) => slug = value); if (data.blogSourceHash) input.setDisabled(true); });
+    new Setting(this.contentEl).setName("URL name").addText((input) => {
+      slugInput = input;
+      input.setValue(slug).onChange((value) => slug = value);
+    });
     new Setting(this.contentEl).setName("Publish date").addText((input) => { input.inputEl.type = "date"; input.setValue(date).onChange((value) => date = value); });
     new Setting(this.contentEl).setName("Tags").addText((input) => input.setValue(tags).onChange((value) => tags = value));
     const status = this.contentEl.createEl("p", { cls: "blog-publish-status" });
@@ -175,11 +178,16 @@ class PostModal extends Modal {
           }
           this.plugin.busy = true;
           request = await this.plugin.request(this.file);
-          await this.app.fileManager.processFrontMatter(this.file, (frontmatter) => Object.assign(frontmatter, { title: title.trim(), description: description.trim(), pubDate: date, tags: tags.split(",").map((t) => t.trim()).filter(Boolean), blogSlug: slug }));
+          const publishedSlug = data.blogSourceHash ? data.blogSlug : undefined;
+          if (publishedSlug && publishedSlug !== slug) {
+            request.renameFrom = publishedSlug;
+            request.renameTo = slug;
+          }
+          await this.app.fileManager.processFrontMatter(this.file, (frontmatter) => Object.assign(frontmatter, { title: title.trim(), description: description.trim(), pubDate: date, tags: tags.split(",").map((t) => t.trim()).filter(Boolean), blogSlug: publishedSlug || slug }));
           request.source = await this.app.vault.read(this.file);
           status.setText("Checking the article, building the site, and publishing to GitHub...");
           const result = await this.plugin.execute("publish", request);
-          await this.app.fileManager.processFrontMatter(this.file, (frontmatter) => { frontmatter.blogSourceHash = result.sourceHash; frontmatter.draft = false; });
+          await this.app.fileManager.processFrontMatter(this.file, (frontmatter) => { frontmatter.blogSlug = request.renameTo || publishedSlug || frontmatter.blogSlug; frontmatter.blogSourceHash = result.sourceHash; frontmatter.draft = false; });
           this.contentEl.empty();
           this.setTitle(result.changed ? "Sent to GitHub" : "Already up to date");
           this.contentEl.createEl("p", { text: result.changed ? "Your article was pushed. The website deployment is starting." : "The published article matches this version." });

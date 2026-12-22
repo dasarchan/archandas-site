@@ -5,7 +5,7 @@ pubDate: 2026-11-30
 draft: false
 tags: []
 ---
-![](/images/blog/markets/f3e7428153114a141965.png)
+![](/images/blog/buy-the-right-thing/f3e7428153114a141965.png)
 TL;DR - AI agents will bring back the eCommerce auctions of the early 2000s.
 
 I recently published a post about the LLM inference market. At the end of that piece, I snuck in a little section about my thoughts on the future of marketplaces in the age of artificial superintelligence (ASI). This is an expansion of those thoughts, and what the implications might be.

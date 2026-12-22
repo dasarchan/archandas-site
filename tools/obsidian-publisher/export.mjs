@@ -54,10 +54,10 @@ function splitReference(url) {
   return index < 0 ? [url, ""] : [url.slice(0, index), url.slice(index)];
 }
 
-export async function exportPost({ source, notePath, vaultRoot, files, repoPath }) {
+export async function exportPost({ source, notePath, vaultRoot, files, repoPath, renameTo }) {
   const { data, body } = readPost(source);
   validateMetadata(data);
-  const slug = validateSlug(data.blogSlug);
+  const slug = validateSlug(renameTo ?? data.blogSlug);
   if (!notePath.startsWith("Blog/") || !notePath.endsWith(".md")) throw new Error("Select a Markdown post inside Blog.");
   await within(path.join(vaultRoot, "Blog"), path.join(vaultRoot, notePath));
   const processor = unified().use(remarkParse).use(remarkMath).use(remarkStringify, { bullet: "-", fences: true });
