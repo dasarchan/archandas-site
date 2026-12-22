@@ -60,7 +60,7 @@ if (!enabled.includes("archandas-blog")) enabled.push("archandas-blog");
 await settings("community-plugins.json", enabled);
 await settings("templates.json", { ...await readSettings("templates.json", {}), folder: "Templates" });
 const template = path.join(vault, "Templates/Blog post.md");
-if (!await exists(template)) await writeFile(template, writePost({ title: "", description: "", pubDate: "{{date:YYYY-MM-DD}}", draft: true, tags: [], blogSlug: "" }, "\n"));
+if (!await exists(template)) await writeFile(template, writePost({ title: "", description: "", tldr: "", pubDate: "{{date:YYYY-MM-DD}}", draft: true, tags: [], blogSlug: "" }, "\n"));
 const guide = path.join(vault, "Blog publishing.md");
 if (!await exists(guide)) await copyFile(path.join(directory, "VAULT-GUIDE.md"), guide);
 console.log(JSON.stringify({ vault, imported, plugin: "archandas-blog" }, null, 2));

@@ -12,6 +12,8 @@ Your imported articles retain their existing website URLs. Do not edit `blogSour
 
 Use `$x^2$` for inline LaTeX and `$$` on separate lines around a display equation. Write currency as `\$30` so it stays a price rather than starting an equation.
 
+For an optional italic summary above the article, enter plain text in **TL;DR** when creating or publishing a post, or edit the note's `tldr` property. The site adds the label automatically. Leave it blank to omit the summary. **Description** still supplies the subtitle and sharing preview.
+
 ### Images and captions
 
 To give a post a thumbnail in the blog listing and RSS feed, place its cover image at the very beginning of the article, before any headings or text. Publish normally. Replacing that leading image updates the thumbnail automatically. Images farther down the article are not used as thumbnails. Posts without a leading image stay text-only. Cover thumbnails are resized without cropping; the original image stays in the article.

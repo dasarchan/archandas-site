@@ -492,6 +492,11 @@ h3 {
   font-weight: 600;
 }
 
+.article-tldr {
+  margin: 0 0 1.25em;
+  font-style: italic;
+}
+
 .dispatch-copy > p:first-child:not(:has(img, .katex, code, em, a))::first-letter {
   float: left;
   font-size: 3.6em;

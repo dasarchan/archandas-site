@@ -53,6 +53,7 @@ const cover = remarkPluginFrontmatter.articleCover;
         </div>
       </div>
     </header>
+    {post.data.tldr && <p class="article-tldr">TL;DR: {post.data.tldr}</p>}
     <div class="dispatch-copy">
       <Content />
     </div>

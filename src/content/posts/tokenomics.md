@@ -1,6 +1,9 @@
 ---
 title: Trading Tokens
 description: My thoughts on the future of the inference market
+tldr: I think an efficient market for AI inference looks radically different
+  than what we have today. I believe we should be looking to the crude oil and
+  electricity markets for inspiration.
 pubDate: 2026-11-21
 draft: false
 tags:
@@ -10,8 +13,6 @@ tags:
 ![](/images/blog/tokenomics/d159c31fa2bda538e75b.png)
 
 ## Introduction
-
-**TL;DR - I think an efficient market for AI inference looks radically different than what we have today. I believe we should be looking to the crude oil and electricity markets for inspiration.**
 
 While my background is in computer science, I enjoy reading and thinking about the economics of AI. It's a fundamentally new kind of technology, and there's still quite a bit left to figure out about what the economy will look like as AI takes a central role in all kinds of productivity.
 

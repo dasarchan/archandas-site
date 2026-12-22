@@ -32,6 +32,18 @@ test("exports a draft without private metadata or changes to code", async (t) =>
   assert.equal(result.assets.size, 0);
 });
 
+test("TL;DR is optional, independent of the description and separate from the article body", async (t) => {
+  const request = await fixture(t);
+  for (const tldr of [undefined, null, "", "   ", "  Summary: A & B  "]) {
+    const source = writePost({ ...data, tldr }, "First paragraph.\n");
+    const result = readPost((await exportPost({ ...request, source })).content);
+    assert.equal(result.data.tldr, tldr?.trim() || undefined);
+    assert.equal(result.data.description, data.description);
+    assert.equal(result.body, "First paragraph.\n");
+  }
+  assert.throws(() => validateMetadata({ ...data, tldr: ["text"] }), /TL;DR/);
+});
+
 test("exports only referenced attachments with stable hashed URLs", async (t) => {
   const request = await fixture(t);
   await writeFile(path.join(request.vaultRoot, "Attachments/image.png"), "image data");

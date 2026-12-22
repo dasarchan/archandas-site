@@ -40,6 +40,9 @@ export function validateMetadata(data) {
   for (const key of ["title", "description"]) {
     if (typeof data[key] !== "string" || !data[key].trim()) throw new Error(`Please fill in the ${key}.`);
   }
+  if (data.tldr != null && typeof data.tldr !== "string") {
+    throw new Error("The TL;DR must be plain text.");
+  }
   const date = String(data.pubDate ?? "");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date) {
     throw new Error("Choose a valid publish date.");
@@ -113,7 +116,9 @@ export async function exportPost({ source, notePath, vaultRoot, files, repoPath,
     node.url = `/images/blog/${slug}/${filename}${suffix}`;
   }
   const metadata = {
-    title: data.title.trim(), description: data.description.trim(), pubDate: String(data.pubDate),
+    title: data.title.trim(), description: data.description.trim(),
+    ...(data.tldr?.trim() ? { tldr: data.tldr.trim() } : {}),
+    pubDate: String(data.pubDate),
     ...(data.updatedDate ? { updatedDate: String(data.updatedDate) } : {}),
     draft: false, tags: data.tags ?? [],
   };

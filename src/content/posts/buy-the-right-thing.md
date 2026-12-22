@@ -1,12 +1,12 @@
 ---
 title: Buy The Right Thing
 description: what commerce may look like with ~free rationality
+tldr: AI agents will bring back the eCommerce auctions of the early 2000s.
 pubDate: 2026-11-30
 draft: false
 tags: []
 ---
 ![](/images/blog/buy-the-right-thing/f3e7428153114a141965.png)
-TL;DR - AI agents will bring back the eCommerce auctions of the early 2000s.
 
 I recently published a post about the LLM inference market. At the end of that piece, I snuck in a little section about my thoughts on the future of marketplaces in the age of artificial superintelligence (ASI). This is an expansion of those thoughts, and what the implications might be.
 

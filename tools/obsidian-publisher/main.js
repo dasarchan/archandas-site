@@ -142,6 +142,7 @@ class PostModal extends Modal {
     this.setTitle(this.file ? "Publish article" : "New blog post");
     let title = data.title || this.file?.basename || "";
     let description = data.description || "";
+    let tldr = String(data.tldr ?? "");
     let slug = data.blogSlug || (this.file ? this.file.basename : "");
     let date = data.pubDate ? String(data.pubDate).slice(0, 10) : today();
     let tags = Array.isArray(data.tags) ? data.tags.join(", ") : "";
@@ -151,6 +152,8 @@ class PostModal extends Modal {
       title = value;
     }));
     new Setting(this.contentEl).setName("Description").addTextArea((input) => input.setValue(description).onChange((value) => description = value));
+    new Setting(this.contentEl).setName("TL;DR (optional)").addTextArea((input) =>
+      input.setPlaceholder("Short summary").setValue(tldr).onChange((value) => tldr = value));
     new Setting(this.contentEl).setName("URL name").addText((input) => {
       slugInput = input;
       input.setValue(slug).onChange((value) => slug = value);
@@ -165,6 +168,10 @@ class PostModal extends Modal {
         if (this.file && !description.trim()) { status.setText("Enter a short description before publishing."); return; }
         if (this.plugin.busy) { status.setText("Another blog action is still running."); return; }
         button.setDisabled(true);
+        const fields = {
+          title: title.trim(), description: description.trim(), tldr: tldr.trim(), pubDate: date,
+          tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+        };
         let request;
         try {
           if (!this.file) {
@@ -172,7 +179,7 @@ class PostModal extends Modal {
             const target = normalizePath(`Blog/${slug}.md`);
             if (this.app.vault.getAbstractFileByPath(target)) throw new Error("A post with this URL name already exists.");
             const file = await this.app.vault.create(target, "---\ntitle: Draft\ndraft: true\n---\n\n");
-            await this.app.fileManager.processFrontMatter(file, (frontmatter) => Object.assign(frontmatter, { title: title.trim(), description: description.trim(), pubDate: date, draft: true, tags: tags.split(",").map((t) => t.trim()).filter(Boolean), blogSlug: slug }));
+            await this.app.fileManager.processFrontMatter(file, (frontmatter) => Object.assign(frontmatter, fields, { draft: true, blogSlug: slug }));
             await this.app.workspace.getLeaf(false).openFile(file);
             this.close(); return;
           }
@@ -183,7 +190,7 @@ class PostModal extends Modal {
             request.renameFrom = publishedSlug;
             request.renameTo = slug;
           }
-          await this.app.fileManager.processFrontMatter(this.file, (frontmatter) => Object.assign(frontmatter, { title: title.trim(), description: description.trim(), pubDate: date, tags: tags.split(",").map((t) => t.trim()).filter(Boolean), blogSlug: publishedSlug || slug }));
+          await this.app.fileManager.processFrontMatter(this.file, (frontmatter) => Object.assign(frontmatter, fields, { blogSlug: publishedSlug || slug }));
           request.source = await this.app.vault.read(this.file);
           status.setText("Checking the article, building the site, and publishing to GitHub...");
           const result = await this.plugin.execute("publish", request);
