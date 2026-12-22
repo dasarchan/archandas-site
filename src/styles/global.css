@@ -501,7 +501,8 @@ h3 {
   float: left;
   font-size: 3.6em;
   font-weight: 700;
-  line-height: 0.95;
+  /* Keep the float just under two lines of body text, even after rounding. */
+  line-height: 0.92;
   padding-right: 0.07em;
 }
 
