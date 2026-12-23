@@ -22,6 +22,9 @@ Professional investors manage billions of dollars of wealth - even small fractio
 
 Thus, they see positive payoffs from sinking vast amounts of energy into making optimal financial decisions. On the other hand, it doesn't make sense to hire a team of analysts to optimize your lunch order at a sandwich counter - the payoff of making a slightly better condiment decision isn't worth the cost of analyzing your decision!
 
+![](/images/blog/buy-the-right-thing/d8d23ee36b1018387b42.png)
+*BREAKING: GPT-6.3-Astra tops the leaderboards in SandwichBench*
+
 Imagine, now, that you had a team of little robots in your phone, each with the expertise of a professional sandwich critic and a perfect understanding of your taste buds, and you could call upon them for a sandwich analysis for a fraction of a cent. Suddenly, optimizing your condiment choice becomes a reasonable prospect.
 
 # The cost of rationality
@@ -33,6 +36,9 @@ I'm currently in the market for a used bike, and I've been using personal agents
 Nothing written here, thus far, is super radical - it's pretty clear that superintelligent AI can help humans make significantly better decisions for significantly less effort. I believe that this effect will fundamentally change the way we make economic transactions.
 
 I bought a new car last year, a 2025 Honda CR-V which I refer to as "the stallion". It gets great gas mileage, and I got the car for a slight discount off MSRP from a dealership in Palo Alto. My dad helped me pick out the model and negotiate with the salesman. The whole process took a few hours, and involved calling other dealerships to get competing quotes as well as comparing other options for cars. The process of getting a good deal on a used car is even more complex than that of a new car.
+
+![](/images/blog/buy-the-right-thing/3c4110de5231aa814dec.png)
+*A common view from inside the stallion*
 
 We probably didn't spend enough time making a rational decision on buying the car! It was a thirty-seven thousand dollar transaction, so being able to grind out a few percentage points of discount is still worth many hours of haggling and analysis. We stopped at a few hours of work, and I'm fairly sure we put more work into getting a good deal than most car buyers. After we felt that we had put in the "right" amount of effort, we took the deal on the table, but in reality we probably should have spent more energy to get the price down a few hundred dollars. How many dealerships would you call to get another \$300? How many dealerships would your agent call?
 
@@ -70,6 +76,9 @@ Imagine yourself in the shoes of a TV manufacturer that's trying to decide where
 
 Concrete example: A customer shopping for a TV may walk into a store and find a TV that they really like that's listed at $1000. They are only able to spend $800 on a TV, so they don't make the purchase. The TV manufacturer may actually have been willing to sell the TV at $800, but their (imperfect) pricing model said to set the price at $1000. The transaction never happens!
 
+![](/images/blog/buy-the-right-thing/803633cfb5c4b6f8490f.png)
+*A TV from Best Buy may have an order book not too long from now*
+
 With negotiable prices, the customer and manufacturer can battle it out between their respective willingnesses to pay and sell, and an overlap in those demand and supply will probably result in a transaction.
 
 # Why doesn't this work today?
@@ -77,6 +86,8 @@ With negotiable prices, the customer and manufacturer can battle it out between 
 People (especially Americans) generally don't like haggling. It takes a lot of time and mental effort, and you have to be willing to feel like a bit of an asshole. Constant negotiation raises the cost of performing a transaction, and ends up not being worth it for the vast majority of transactions. We pretty much only negotiate today over large transactions (cars, houses, jobs) and use list prices for everything else (toilet paper, TVs).
 
 eBay lets you bid on items in an auction or purchase them outright at a listed price. In 2005, about 79% of the dollar volume transacted on eBay went through auctions. By 2019, that number had fallen to 11% \[^1].
+![](/images/blog/buy-the-right-thing/248914469f25ce0b0f68.png)
+*I would have loved to have been part of the era of internet auctions. Alas, I and my fellow Gen Z's are constrained to the "Buy It Now" dystopian present.*
 
 Interestingly, this happened despite the fact that buyers were getting increasingly good deals at auctions! A group of economists studying eBay transactions found that in 2009, buyers were paying an average of 16.5% less at auction than they were paying for the same item from the same seller at a listed price \[^1].
 
@@ -99,6 +110,8 @@ Plane tickets are a perfect example here - the "fair price" for a plane ticket d
 I fly back to my hometown outside of Chicago a few times a year. I usually fly out of SFO, but I would be willing to fly out of OAK or SJC for a cheaper fare ($100 cheaper would probably do it). I'm willing to take a red-eye in exchange for a fare about $50 lower than usual. Currently, I have no way of communicating this to the airline, and they have no way of responding to my demands with a special price. A marketplace that lets you bid on fares would allow me to get those discounts whenever it makes sense for the airline to offer them!
 
 The airline also benefits! They don't have to spend as much energy projecting demand, and they can get higher prices on in-demand flights through the auction. Live auctions can enable transactions that are impossible under posted prices, so more people can fly at prices that make sense for them.
+
+![](/images/blog/buy-the-right-thing/1ba8988456e6398c183d.png)
 
 Priceline\[^2] used to offer a bidding mechanism for plane tickets to help sell excess supply, but they phased it out over the years. Auctions like these are often too much hassle for humans.
 
