@@ -85,11 +85,11 @@ With negotiable prices, the customer and manufacturer can battle it out between 
 
 People (especially Americans) generally don't like haggling. It takes a lot of time and mental effort, and you have to be willing to feel like a bit of an asshole. Constant negotiation raises the cost of performing a transaction, and ends up not being worth it for the vast majority of transactions. We pretty much only negotiate today over large transactions (cars, houses, jobs) and use list prices for everything else (toilet paper, TVs).
 
-eBay lets you bid on items in an auction or purchase them outright at a listed price. In 2005, about 79% of the dollar volume transacted on eBay went through auctions. By 2019, that number had fallen to 11% \[^1].
+eBay lets you bid on items in an auction or purchase them outright at a listed price. In 2005, about 79% of the dollar volume transacted on eBay went through auctions. By 2019, that number had fallen to 11% [^1].
 ![](/images/blog/buy-the-right-thing/248914469f25ce0b0f68.png)
 *I would have loved to have been part of the era of internet auctions. Alas, I and my fellow Gen Z's are constrained to the "Buy It Now" dystopian present.*
 
-Interestingly, this happened despite the fact that buyers were getting increasingly good deals at auctions! A group of economists studying eBay transactions found that in 2009, buyers were paying an average of 16.5% less at auction than they were paying for the same item from the same seller at a listed price \[^1].
+Interestingly, this happened despite the fact that buyers were getting increasingly good deals at auctions! A group of economists studying eBay transactions found that in 2009, buyers were paying an average of 16.5% less at auction than they were paying for the same item from the same seller at a listed price [^1].
 
 Apparently, even fairly substantial discounts aren't enough to convince people to deal with the bullshit of participating in an auction.
 
@@ -113,11 +113,12 @@ The airline also benefits! They don't have to spend as much energy projecting de
 
 ![](/images/blog/buy-the-right-thing/1ba8988456e6398c183d.png)
 
-Priceline\[^2] used to offer a bidding mechanism for plane tickets to help sell excess supply, but they phased it out over the years. Auctions like these are often too much hassle for humans.
+Priceline[^2] used to offer a bidding mechanism for plane tickets to help sell excess supply, but they phased it out over the years. Auctions like these are often too much hassle for humans.
 
 I'd love to see someone try to build out marketplaces for agents to bid on for some of these products - if it can get me a better deal, sign me up!
 
 ## References
 
-\[^1]: Einav, L., Farronato, C., Levin, J., & Sundaresan, N. (2018). [Auctions versus Posted Prices in Online Markets](https://web.stanford.edu/~jdlevin/Papers/AFP.pdf). *Journal of Political Economy*, 126(1), 178–215.
-\[^2]: https://en.wikipedia.org/wiki/Name_your_own_price#Priceline.com
+[^1]: Einav, L., Farronato, C., Levin, J., & Sundaresan, N. (2018). [Auctions versus Posted Prices in Online Markets](https://web.stanford.edu/~jdlevin/Papers/AFP.pdf). *Journal of Political Economy*, 126(1), 178–215.
+
+[^2]: <https://en.wikipedia.org/wiki/Name_your_own_price#Priceline.com>

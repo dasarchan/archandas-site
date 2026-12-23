@@ -9,6 +9,7 @@ import remarkParse from "remark-parse";
 import remarkMath from "remark-math";
 import { visit } from "unist-util-visit";
 import { getPostImage } from "../../src/lib/post-image.mjs";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 
 const data = { title: "A post", description: "A description", pubDate: "2026-11-21", draft: true, blogSlug: "a-post", blogSourceHash: "private-hash" };
 async function fixture(t) {
@@ -98,6 +99,20 @@ test("converts published blog links and rejects duplicate attachment basenames",
   await writeFile(path.join(request.vaultRoot, "Another/image.png"), "one");
   await writeFile(path.join(request.vaultRoot, "Attachments/image.png"), "two");
   await assert.rejects(exportPost({ ...request, files: [...request.files, "Another/image.png", "Attachments/image.png"], source: writePost(data, "![[image.png]]") }), /Ambiguous/);
+});
+
+test("Obsidian footnotes render with shared references and individual return links", async (t) => {
+  const request = await fixture(t);
+  const body = "First[^1], again[^1] and another[^2].\n\n[^1]: A *paper*.\n[^2]: https://example.com/source\n";
+  const result = await exportPost({ ...request, source: writePost(data, body) });
+  const renderer = await createMarkdownProcessor();
+  const { code } = await renderer.render(readPost(result.content).body);
+  assert.doesNotMatch(code, /\[\^/);
+  assert.equal(code.match(/data-footnote-ref=/g)?.length, 3);
+  assert.equal(code.match(/data-footnote-backref=/g)?.length, 3);
+  assert.equal(code.match(/<li /g)?.length, 2);
+  assert.match(code, /A <em>paper<\/em>/);
+  assert.match(code, /href="https:\/\/example.com\/source"/);
 });
 
 test("validates publishing metadata", () => {

@@ -4,6 +4,7 @@ import { readFile, realpath } from "node:fs/promises";
 import { parse, stringify } from "yaml";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
 import remarkStringify from "remark-stringify";
 import remarkMath from "remark-math";
 import { findAndReplace } from "mdast-util-find-and-replace";
@@ -63,7 +64,7 @@ export async function exportPost({ source, notePath, vaultRoot, files, repoPath,
   const slug = validateSlug(renameTo ?? data.blogSlug);
   if (!notePath.startsWith("Blog/") || !notePath.endsWith(".md")) throw new Error("Select a Markdown post inside Blog.");
   await within(path.join(vaultRoot, "Blog"), path.join(vaultRoot, notePath));
-  const processor = unified().use(remarkParse).use(remarkMath).use(remarkStringify, { bullet: "-", fences: true });
+  const processor = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkStringify, { bullet: "-", fences: true });
   const tree = processor.parse(body);
   // Resolve Obsidian links on text nodes only, leaving code and ordinary Markdown intact.
   findAndReplace(tree, [/(!?)\[\[([^\]\n]+)\]\]/g, (_, embed, target) => {

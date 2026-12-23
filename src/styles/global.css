@@ -503,6 +503,32 @@ h3 {
   overflow-x: auto;
 }
 
+.dispatch-copy sup:has(> [data-footnote-ref]) {
+  line-height: 0;
+}
+
+.dispatch-copy .footnotes {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Keep the accessible label without doubling an author's References heading. */
+.dispatch-copy h2 + .footnotes > .sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.footnotes ol {
+  padding-inline-start: 1.5em;
+}
+
+.footnotes [data-footnote-backref] {
+  display: inline-block;
+  padding-inline: 0.2em;
+  text-decoration: none;
+}
+
 .prose figcaption {
   margin-top: 0.5em;
   text-align: center;
